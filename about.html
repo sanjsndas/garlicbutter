@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Garlic Butter Table</title>
+  <!-- Fonts: Inter + Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (mirroring main site) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fbf8f2;
+      color: #1e1e1e;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      font-weight: 400;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+
+    :root {
+      --brand-dark: #2c3a2b;
+      --brand-warm: #d9b382;
+      --brand-light: #f3ede4;
+      --accent-ochre: #b68b5c;
+      --text-rich: #1f2a1e;
+      --text-soft: #3d4a3b;
+      --border-soft: #e2d9cc;
+    }
+
+    h1, h2, h3, h4, .hero-title, .card-title, .site-title {
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--brand-dark);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 2.5rem 0 1.2rem;
+      border-left: 6px solid var(--accent-ochre);
+      padding-left: 1.2rem;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin: 1.8rem 0 0.8rem;
+      color: var(--text-soft);
+    }
+
+    p {
+      margin-bottom: 1.3rem;
+      color: var(--text-rich);
+      font-size: 1.05rem;
+    }
+
+    a {
+      color: var(--brand-dark);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent-ochre);
+      transition: border 0.15s;
+    }
+
+    a:hover {
+      border-bottom: 2px solid var(--brand-warm);
+    }
+
+    /* ----- header (same as main) ----- */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0 1.2rem;
+      border-bottom: 2px solid var(--border-soft);
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .site-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--brand-dark);
+      border: none;
+    }
+    .site-title span {
+      color: var(--accent-ochre);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      list-style: none;
+    }
+    .nav-links a {
+      border-bottom: none;
+      color: var(--text-soft);
+    }
+    .nav-links a:hover {
+      color: var(--brand-dark);
+      border-bottom: 2px solid var(--brand-warm);
+    }
+
+    /* ----- about hero (unique) ----- */
+    .about-hero {
+      background: linear-gradient(145deg, #f3ede4 0%, #e8dfd2 100%);
+      padding: 3rem 3rem 2.5rem;
+      border-radius: 28px;
+      margin-bottom: 3.5rem;
+      border: 1px solid #dccfc0;
+    }
+
+    .about-hero .hero-title {
+      font-size: 2.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .about-hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      color: #2f3b2d;
+    }
+
+    .about-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem 3rem;
+      margin-top: 2rem;
+    }
+    .about-stats span {
+      background: rgba(255, 255, 240, 0.5);
+      padding: 0.3rem 1.8rem;
+      border-radius: 60px;
+      border: 1px solid #d6cbbc;
+      font-weight: 500;
+    }
+
+    /* ----- team grid ----- */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2.2rem;
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    .team-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.8rem 1.8rem 2rem;
+      border: 1px solid #ece4d9;
+      transition: all 0.15s;
+      text-align: center;
+    }
+    .team-card:hover {
+      border-color: #cbb9a4;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.03);
+    }
+    .team-card .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--brand-warm);
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      color: #fff;
+      background: #b68b5c;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .team-card h3 {
+      font-size: 1.3rem;
+      margin: 0 0 0.2rem;
+    }
+    .team-card .role {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-ochre);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+    .team-card p {
+      font-size: 0.95rem;
+      color: #3f4a3d;
+    }
+
+    /* ----- timeline (story) ----- */
+    .timeline-item {
+      border-left: 3px solid var(--brand-warm);
+      padding-left: 1.8rem;
+      margin-bottom: 2.2rem;
+    }
+    .timeline-item .year {
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--accent-ochre);
+    }
+
+    /* ----- card / utility ----- */
+    .card-soft {
+      background: #f8f3eb;
+      border-radius: 24px;
+      padding: 2rem 2rem 2.2rem;
+      border: 1px solid #e2d6c6;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .badge {
+      background: #ede6dc;
+      padding: 0.1rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #3f4a38;
+      border: 1px solid #dacfc0;
+      display: inline-block;
+      margin-right: 0.5rem;
+    }
+
+    /* ----- footer (same) ----- */
+    footer {
+      margin-top: 4rem;
+      padding: 2.5rem 0 1rem;
+      border-top: 2px solid #ddd2c2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      font-size: 0.95rem;
+      color: #505a4b;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 0 0.8rem; }
+      .about-hero { padding: 2rem 1.5rem; }
+      .site-header { flex-direction: column; align-items: start; gap: 1rem; }
+      .nav-links { flex-wrap: wrap; gap: 1.2rem; }
+      h1 { font-size: 2.2rem; }
+      .about-hero .hero-title { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header (identical to main) -->
+  <header class="site-header">
+    <div class="site-title">Garlic Butter <span>Table</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" style="border-bottom: 2px solid var(--brand-warm);">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+    </ul>
+  </header>
+
+  <!-- about hero -->
+  <section class="about-hero">
+    <div class="hero-title">🧈 Our story &amp; mission</div>
+    <p>Garlic Butter Table was born from a simple obsession: the perfect union of aromatic garlic and rich, creamy butter. We’re a small team of chefs, food scientists, and butter lovers dedicated to exploring every nuance — from classic compound butters to fermentation, emulsions, and beyond.</p>
+    <div class="about-stats">
+      <span>📅 since 2022</span>
+      <span>🧑‍🍳 6 core contributors</span>
+      <span>📖 200+ recipes tested</span>
+      <span>🧈 46 compound butters</span>
+    </div>
+  </section>
+
+  <!-- meet the team -->
+  <h2>👥 Meet the team</h2>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="avatar">🌿</div>
+      <h3>Elena Rossi</h3>
+      <div class="role">founder &amp; chef</div>
+      <p>Former pastry chef with a passion for savoury butter. Elena developed the base recipe for our signature garlic confit.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">🔬</div>
+      <h3>Dr. Marcus Webb</h3>
+      <div class="role">food scientist</div>
+      <p>Specialises in lipid chemistry and emulsion stability. Marcus ensures every recipe is foolproof and delicious.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">📝</div>
+      <h3>Sophia Kim</h3>
+      <div class="role">editor &amp; recipe tester</div>
+      <p>Kitchen veteran and storyteller. Sophia tests each recipe at least three times before it reaches the blog.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">🎥</div>
+      <h3>Jake O'Connor</h3>
+      <div class="role">video &amp; media</div>
+      <p>Behind every tutorial and step-by-step video — Jake makes garlic butter look as good as it tastes.</p>
+    </div>
+  </div>
+
+  <!-- our story / timeline -->
+  <h2>📜 Our journey</h2>
+  <div class="card-soft" style="margin-bottom: 2rem;">
+    <div class="timeline-item">
+      <div class="year">2022 · Spring</div>
+      <p><strong>The first batch.</strong> Elena made her first compound garlic butter in a small NYC kitchen. The response from friends was overwhelming — they asked for the recipe again and again.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="year">2023 · Winter</div>
+      <p><strong>Garlic Butter Table launched.</strong> What started as a personal recipe collection became a public blog. We published our first 50 recipes and gained a loyal following.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="year">2024 · Fall</div>
+      <p><strong>Science meets kitchen.</strong> Dr. Marcus Webb joined the team, bringing a new level of rigour to our techniques. We introduced emulsion charts and temperature guides.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="year">2025 · Present</div>
+      <p><strong>Global community.</strong> Today we have readers in over 60 countries. We continue to experiment with fermented butters, plant-based alternatives, and regional garlic varieties.</p>
+    </div>
+  </div>
+
+  <!-- what we believe / values -->
+  <div class="grid-2col" style="margin: 2rem 0 1rem;">
+    <div class="card-soft">
+      <h3 style="margin-top: 0;">🧭 Our principles</h3>
+      <ul style="list-style: none; padding-left: 0;">
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid #ddd2c2;">✔ <strong>Accuracy:</strong> Every recipe is tested multiple times.</li>
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid #ddd2c2;">✔ <strong>Clarity:</strong> No jargon — we explain the why behind every step.</li>
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid #ddd2c2;">✔ <strong>Creativity:</strong> We celebrate both tradition and innovation.</li>
+        <li style="padding: 0.5rem 0;">✔ <strong>Community:</strong> We learn from our readers as much as they learn from us.</li>
+      </ul>
+    </div>
+    <div class="card-soft">
+      <h3 style="margin-top: 0;">📬 Get in touch</h3>
+      <p>Have a question, a recipe idea, or just want to say hello? We reply to every email personally.</p>
+      <p><strong>📧 hello@garlicbuttertable.com</strong></p>
+      <p><span class="badge">📱 @garlicbuttertable</span> <span class="badge">🧈 #garlicbuttertable</span></p>
+    </div>
+  </div>
+
+  <!-- press / accolades (optional) -->
+  <h2>🏆 Recognitions</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; background: #f3ede4; border-radius: 32px; padding: 1.8rem 2.5rem; border: 1px solid #dccfc0;">
+    <div><strong>“Best butter resource”</strong> — <em>Kitchen Quarterly</em>, 2024</div>
+    <div><strong>Top 10 food blogs</strong> — <em>Saveur</em>, 2025</div>
+    <div><strong>Reader’s choice award</strong> — <em>Foodie Awards</em>, 2025</div>
+  </div>
+
+  <!-- footer (same as main) -->
+  <footer>
+    <div><strong>Garlic Butter Table</strong> · est. 2022</div>
+    <div>📬 hello@garlicbuttertable.com · <span style="margin-left: 0.8rem;">© 2026</span></div>
+    <div style="display: flex; gap: 1.8rem;">
+      <a href="about.html">about</a>
+      <a href="privacy.html">privacy</a>
+      <a href="contact.html">contact</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

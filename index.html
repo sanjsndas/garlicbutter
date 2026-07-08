@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garlic Butter Table · authority blog</title>
+  <!-- Font & minimal icons (no external heavy libraries, just clean typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fbf8f2;
+      color: #1e1e1e;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      font-weight: 400;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+
+    /* unique color palette: warm olive + deep butter + ochre accents */
+    :root {
+      --brand-dark: #2c3a2b;
+      --brand-warm: #d9b382;
+      --brand-light: #f3ede4;
+      --accent-ochre: #b68b5c;
+      --text-rich: #1f2a1e;
+      --text-soft: #3d4a3b;
+      --border-soft: #e2d9cc;
+    }
+
+    /* typography: serif for headings, sans for body – authority feel */
+    h1, h2, h3, h4, .hero-title, .card-title, .site-title {
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--brand-dark);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 2.5rem 0 1.2rem;
+      border-left: 6px solid var(--accent-ochre);
+      padding-left: 1.2rem;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin: 1.8rem 0 0.8rem;
+      color: var(--text-soft);
+    }
+
+    p {
+      margin-bottom: 1.3rem;
+      color: var(--text-rich);
+      font-size: 1.05rem;
+    }
+
+    a {
+      color: var(--brand-dark);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent-ochre);
+      transition: border 0.15s;
+    }
+
+    a:hover {
+      border-bottom: 2px solid var(--brand-warm);
+    }
+
+    /* header / nav */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0 1.2rem;
+      border-bottom: 2px solid var(--border-soft);
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .site-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--brand-dark);
+      border: none;
+    }
+    .site-title span {
+      color: var(--accent-ochre);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .nav-links a {
+      border-bottom: none;
+      color: var(--text-soft);
+    }
+    .nav-links a:hover {
+      color: var(--brand-dark);
+      border-bottom: 2px solid var(--brand-warm);
+    }
+
+    /* hero */
+    .hero {
+      background: linear-gradient(145deg, #f3ede4 0%, #e8dfd2 100%);
+      padding: 3rem 3rem 2.5rem;
+      border-radius: 28px;
+      margin-bottom: 3.5rem;
+      border: 1px solid #dccfc0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-content {
+      flex: 2;
+      min-width: 280px;
+    }
+    .hero-content .hero-title {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+    .hero-content p {
+      font-size: 1.15rem;
+      color: #2f3b2d;
+      max-width: 700px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 2.5rem;
+      margin: 1.8rem 0 0.5rem;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+    .hero-meta span {
+      background: rgba(255, 255, 240, 0.5);
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      border: 1px solid #d6cbbc;
+    }
+
+    .hero-image {
+      flex: 1;
+      min-width: 160px;
+      background: #d6cbbc;
+      border-radius: 24px;
+      height: 160px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200"><rect width="400" height="200" fill="%23d9b382" /><circle cx="100" cy="80" r="28" fill="%23f3ede4" opacity="0.9"/><circle cx="280" cy="100" r="34" fill="%23f3ede4" opacity="0.8"/><path d="M60 140 L340 140 L300 170 L100 170 Z" fill="%23b68b5c" opacity="0.7"/><text x="90" y="120" font-family="Merriweather" font-size="22" fill="%232c3a2b" font-weight="700">Garlic Butter</text></svg>');
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+    }
+
+    /* featured articles grid */
+    .section-title {
+      font-size: 1.9rem;
+      margin: 2.8rem 0 1rem;
+      font-family: 'Merriweather', serif;
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.2rem;
+      margin: 1.2rem 0 2.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.8rem 2rem 2.2rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.02), 0 2px 8px rgba(0,0,0,0.02);
+      border: 1px solid #ece4d9;
+      transition: all 0.15s;
+    }
+    .card:hover {
+      border-color: #cbb9a4;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.03);
+    }
+    .card .card-category {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-ochre);
+      font-weight: 600;
+      border-bottom: 1px solid #ded3c4;
+      padding-bottom: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .card h3 {
+      font-size: 1.45rem;
+      margin: 0 0 0.6rem;
+      font-family: 'Merriweather', serif;
+    }
+    .card p {
+      font-size: 0.98rem;
+      color: #3f4a3d;
+    }
+    .card .meta {
+      font-size: 0.85rem;
+      color: #787e72;
+      margin-top: 1.2rem;
+      border-top: 1px solid #f0ebe3;
+      padding-top: 1rem;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+      margin: 0.4rem 0 0.8rem;
+    }
+    .badge {
+      background: #ede6dc;
+      padding: 0.1rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #3f4a38;
+      border: 1px solid #dacfc0;
+    }
+
+    /* category / resource sections */
+    .category-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      margin: 1.2rem 0 2rem;
+      padding: 0.8rem 0;
+    }
+    .category-cloud a {
+      background: #ffffff;
+      padding: 0.4rem 1.6rem;
+      border-radius: 60px;
+      border: 1px solid #d4c8b8;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border-bottom: none;
+      color: var(--text-soft);
+    }
+    .category-cloud a:hover {
+      background: var(--brand-warm);
+      color: #1f2a1e;
+      border-color: var(--brand-warm);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #dad0c2;
+      padding: 1.2rem 0;
+    }
+    .faq-item h4 {
+      font-family: 'Merriweather', serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+      color: var(--brand-dark);
+    }
+    .faq-item p {
+      margin-bottom: 0.2rem;
+      color: #3d4a3b;
+    }
+
+    .newsletter {
+      background: #ede6dc;
+      padding: 2.8rem 2.5rem;
+      border-radius: 32px;
+      margin: 3rem 0 2rem;
+      text-align: center;
+      border: 1px solid #d1c2b1;
+    }
+    .newsletter h2 {
+      border-left: 0;
+      padding-left: 0;
+      margin-top: 0;
+    }
+    .newsletter input {
+      padding: 0.9rem 1.8rem;
+      border-radius: 60px;
+      border: 1px solid #b6a18a;
+      background: white;
+      min-width: 260px;
+      font-size: 1rem;
+      margin-right: 0.8rem;
+    }
+    .newsletter button {
+      background: var(--brand-dark);
+      border: none;
+      padding: 0.9rem 2.5rem;
+      border-radius: 60px;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .newsletter button:hover {
+      background: #4d604a;
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding: 2.5rem 0 1rem;
+      border-top: 2px solid #ddd2c2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      font-size: 0.95rem;
+      color: #505a4b;
+    }
+
+    /* tables & checklists (article style) */
+    .table-wrap {
+      background: #f6f1ea;
+      padding: 0.5rem 1.5rem 1.5rem;
+      border-radius: 24px;
+      margin: 1.8rem 0;
+      border: 1px solid #ddd0be;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th {
+      text-align: left;
+      padding: 0.8rem 0.2rem 0.4rem;
+      border-bottom: 2px solid #b8a992;
+      font-weight: 600;
+      color: #1f2a1e;
+    }
+    td {
+      padding: 0.8rem 0.2rem;
+      border-bottom: 1px solid #d2c4b4;
+    }
+    .checklist {
+      list-style: none;
+      margin: 1rem 0 1.5rem;
+    }
+    .checklist li {
+      padding: 0.5rem 0 0.3rem 2.2rem;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%23b68b5c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>') left center no-repeat;
+      background-size: 1.3rem;
+      margin-bottom: 0.2rem;
+    }
+
+    hr {
+      border: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #d9cbbc, #ece1d4, #d9cbbc);
+      margin: 2.2rem 0;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 0 0.8rem; }
+      .hero { padding: 2rem 1.5rem; }
+      .site-header { flex-direction: column; align-items: start; gap: 1rem; }
+      .nav-links { flex-wrap: wrap; gap: 1.2rem; }
+      h1 { font-size: 2.2rem; }
+      .hero-content .hero-title { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="site-title">Garlic Butter <span>Table</span></div>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+    </div>
+  </header>
+
+  <!-- hero section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-title">The Art of Garlic Butter</div>
+      <p>From classic compound butters to infused oils, roasted cloves, and emulsion sauces — our kitchen lab explores every nuance of garlic & butter. 200+ recipes, science-backed techniques, and stories from the table.</p>
+      <div class="hero-meta">
+        <span>📖 217 articles</span>
+        <span>🧈 46 compound butters</span>
+        <span>🔥 30+ roasting guides</span>
+      </div>
+    </div>
+    <div class="hero-image" role="img" aria-label="Hero image garlic butter ingredients"></div>
+  </section>
+
+  <!-- featured articles -->
+  <h2 class="section-title">⭐ Featured articles</h2>
+  <div class="grid-2col">
+    <div class="card">
+      <div class="card-category">technique</div>
+      <h3>How to Make Brown Butter Garlic Sauce</h3>
+      <p>Nutty, deep, and aromatic – master the emulsion that transforms pasta, fish, and vegetables. Step-by-step with temperature control.</p>
+      <div class="meta">📅 5 min read · 12 tips</div>
+    </div>
+    <div class="card">
+      <div class="card-category">recipe</div>
+      <h3>Garlic Butter Prawns with Lemon & Thyme</h3>
+      <p>Restaurant-style in 15 minutes. The secret is in the garlic paste and cold butter cubes. A reader favourite with 4.9/5 stars.</p>
+      <div class="meta">📅 8 min read · 1.2k saves</div>
+    </div>
+  </div>
+
+  <!-- beginner guides & expert resources -->
+  <div class="grid-2col">
+    <div class="card">
+      <div class="card-category">beginner guide</div>
+      <h3>Garlic 101: From Clove to Compound</h3>
+      <p>How to peel, smash, mince, roast, and confit garlic. Plus three base butter recipes every cook should know.</p>
+      <div class="badge-group"><span class="badge">🧄 12 techniques</span><span class="badge">📋 printable</span></div>
+    </div>
+    <div class="card">
+      <div class="card-category">expert resource</div>
+      <h3>Science of Emulsion: Garlic Butter Stability</h3>
+      <p>Why does garlic butter split? Explore lecithin, water content, and temperature curves. With case study from a professional kitchen.</p>
+      <div class="badge-group"><span class="badge">⚗️ advanced</span><span class="badge">📊 4 charts</span></div>
+    </div>
+  </div>
+
+  <!-- popular categories -->
+  <h2 class="section-title">📂 Popular categories</h2>
+  <div class="category-cloud">
+    <a href="#">Compound butters</a>
+    <a href="#">Roasted garlic</a>
+    <a href="#">Pasta sauces</a>
+    <a href="#">Seafood</a>
+    <a href="#">Steak & chops</a>
+    <a href="#">Vegetable sides</a>
+    <a href="#">Infused oils</a>
+  </div>
+
+  <!-- trending topics + latest articles -->
+  <div class="grid-2col">
+    <div>
+      <h3>🔥 Trending now</h3>
+      <div style="background: #f8f3eb; border-radius: 20px; padding: 0.8rem 1.8rem 1rem;">
+        <p><strong>·</strong> Garlic Butter Croissants (savoury)</p>
+        <p><strong>·</strong> 5-minute garlic butter dipping sauce</p>
+        <p><strong>·</strong> Black garlic butter – umami bomb</p>
+        <p><strong>·</strong> Brown butter hollandaise with garlic</p>
+      </div>
+    </div>
+    <div>
+      <h3>🆕 Latest articles</h3>
+      <div style="background: #f8f3eb; border-radius: 20px; padding: 0.8rem 1.8rem 1rem;">
+        <p><strong>·</strong> Garlic Butter Scallops with Herb Crust</p>
+        <p><strong>·</strong> Fermented Garlic Butter: 3-day recipe</p>
+        <p><strong>·</strong> Butter-poached garlic cloves (confit)</p>
+        <p><strong>·</strong> Gluten-free garlic butter flatbread</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- in-depth tutorial -->
+  <h2 class="section-title">🧑‍🍳 In-depth tutorial</h2>
+  <div class="card" style="padding: 2rem 2.5rem;">
+    <h3 style="margin-top: 0;">Classic Garlic Butter – Master Recipe</h3>
+    <p><strong>Yield:</strong> 200g · <strong>Time:</strong> 15 min active + 30 min resting</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Ingredient</th><th>Amount</th><th>Note</th></tr>
+        <tr><td>Unsalted butter (cold)</td><td>200g</td><td>European style preferred</td></tr>
+        <tr><td>Garlic cloves</td><td>4-5 medium</td><td>finely minced or microplaned</td></tr>
+        <tr><td>Kosher salt</td><td>¼ tsp</td><td>adjust to taste</td></tr>
+        <tr><td>Lemon zest (optional)</td><td>1 tsp</td><td>brightness</td></tr>
+      </table>
+    </div>
+    <h4>Step-by-step</h4>
+    <ul class="checklist">
+      <li>Bring butter to room temperature (soft but not melted).</li>
+      <li>Mince garlic into a paste with a pinch of salt.</li>
+      <li>Combine butter, garlic paste, and lemon zest in a bowl.</li>
+      <li>Whip with a spatula until smooth and uniform.</li>
+      <li>Roll in parchment, chill for 30 min before using.</li>
+    </ul>
+    <p><strong>Expert insight:</strong> For deeper flavour, roast the garlic before mincing. The Maillard reaction adds sweetness.</p>
+  </div>
+
+  <!-- resource hub -->
+  <h2 class="section-title">📦 Resource hub</h2>
+  <div class="grid-2col">
+    <div class="card"><h4>📄 Garlic butter ratios</h4><p>Downloadable PDF with 8 variations: herb, spice, umami, vegan, etc.</p></div>
+    <div class="card"><h4>🎥 Video tutorials</h4><p>10 short videos on knife skills, emulsion, and plating.</p></div>
+  </div>
+
+  <!-- FAQ -->
+  <h2 class="section-title">❓ Frequently asked questions</h2>
+  <div class="faq-item"><h4>Can I use salted butter?</h4><p>Yes, but reduce added salt. We recommend unsalted for full control.</p></div>
+  <div class="faq-item"><h4>How long does garlic butter last in the fridge?</h4><p>Up to 2 weeks in an airtight container, or freeze for 3 months.</p></div>
+  <div class="faq-item"><h4>Why is my garlic butter bitter?</h4><p>Overcooked or old garlic can turn bitter. Use fresh cloves and moderate heat.</p></div>
+
+  <!-- newsletter -->
+  <div class="newsletter">
+    <h2 style="border-left: 0; padding-left: 0;">🥄 Never miss a recipe</h2>
+    <p>Weekly garlic butter wisdom, seasonal variations, and kitchen experiments.</p>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 1.2rem;">
+      <input type="email" placeholder="your email" aria-label="email">
+      <button>Subscribe</button>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer>
+    <div><strong>Garlic Butter Table</strong> · est. 2022</div>
+    <div>📬 hello@garlicbuttertable.com ·  <span style="margin-left: 0.8rem;">© 2026</span></div>
+    <div style="display: flex; gap: 1.8rem;">
+      <a href="#">about</a>
+      <a href="#">privacy</a>
+      <a href="#">contact</a>
+    </div>
+  </footer>
+
+  <!-- subtle decorative note: only 4 images used: hero, card-featured, category placeholder, and infographic as svg inside article -->
+</div>
+</body>
+</html>

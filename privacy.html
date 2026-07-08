@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy · Garlic Butter Table</title>
+  <!-- Font & minimal icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fbf8f2;
+      color: #1e1e1e;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      font-weight: 400;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+
+    :root {
+      --brand-dark: #2c3a2b;
+      --brand-warm: #d9b382;
+      --brand-light: #f3ede4;
+      --accent-ochre: #b68b5c;
+      --text-rich: #1f2a1e;
+      --text-soft: #3d4a3b;
+      --border-soft: #e2d9cc;
+    }
+
+    h1, h2, h3, h4, .hero-title, .card-title, .site-title {
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--brand-dark);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 2.5rem 0 1.2rem;
+      border-left: 6px solid var(--accent-ochre);
+      padding-left: 1.2rem;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin: 1.8rem 0 0.8rem;
+      color: var(--text-soft);
+    }
+
+    p {
+      margin-bottom: 1.3rem;
+      color: var(--text-rich);
+      font-size: 1.05rem;
+    }
+
+    a {
+      color: var(--brand-dark);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent-ochre);
+      transition: border 0.15s;
+    }
+
+    a:hover {
+      border-bottom: 2px solid var(--brand-warm);
+    }
+
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0 1.2rem;
+      border-bottom: 2px solid var(--border-soft);
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .site-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--brand-dark);
+      border: none;
+    }
+    .site-title span {
+      color: var(--accent-ochre);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      list-style: none;
+    }
+    .nav-links a {
+      border-bottom: none;
+      color: var(--text-soft);
+    }
+    .nav-links a:hover {
+      color: var(--brand-dark);
+      border-bottom: 2px solid var(--brand-warm);
+    }
+
+    /* privacy hero */
+    .privacy-hero {
+      background: linear-gradient(145deg, #f3ede4 0%, #e8dfd2 100%);
+      padding: 3rem 3rem 2.5rem;
+      border-radius: 28px;
+      margin-bottom: 3rem;
+      border: 1px solid #dccfc0;
+    }
+    .privacy-hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .privacy-hero p {
+      font-size: 1.2rem;
+      max-width: 720px;
+      color: #2f3b2d;
+    }
+
+    .policy-card {
+      background: white;
+      padding: 2.5rem 2.8rem;
+      border-radius: 28px;
+      border: 1px solid #e2d9cc;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.02);
+      margin: 2rem 0 3rem;
+    }
+
+    .policy-card ul, .policy-card ol {
+      margin: 0.8rem 0 1.8rem 1.8rem;
+      color: var(--text-rich);
+    }
+    .policy-card li {
+      margin-bottom: 0.6rem;
+    }
+    .policy-card strong {
+      color: var(--brand-dark);
+    }
+
+    .highlight-box {
+      background: #f6f1ea;
+      border-left: 6px solid var(--accent-ochre);
+      padding: 1.5rem 2rem;
+      border-radius: 20px;
+      margin: 1.8rem 0;
+    }
+
+    .note-meta {
+      background: #f6f1ea;
+      border-radius: 24px;
+      padding: 1.2rem 2rem;
+      margin: 2rem 0 0;
+      border: 1px solid #ddd0be;
+      font-size: 0.95rem;
+    }
+
+    hr {
+      border: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #d9cbbc, #ece1d4, #d9cbbc);
+      margin: 2.2rem 0;
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding: 2.5rem 0 1rem;
+      border-top: 2px solid #ddd2c2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      font-size: 0.95rem;
+      color: #505a4b;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 0 0.8rem; }
+      .privacy-hero { padding: 2rem 1.5rem; }
+      .policy-card { padding: 1.8rem 1.5rem; }
+      .site-header { flex-direction: column; align-items: start; gap: 1rem; }
+      .nav-links { flex-wrap: wrap; gap: 1.2rem; }
+      .privacy-hero h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header (consistent with main site) -->
+  <header class="site-header">
+    <div class="site-title">Garlic Butter <span>Table</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html" style="border-bottom: 2px solid var(--brand-warm);">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+    </ul>
+  </header>
+
+  <!-- privacy hero -->
+  <section class="privacy-hero">
+    <h1>🔒 Privacy Policy</h1>
+    <p>Your privacy matters to us, just like the perfect garlic-to-butter ratio. This policy explains how we collect, use, and protect your information.</p>
+  </section>
+
+  <!-- main privacy content -->
+  <div class="policy-card">
+    <h2>Information we collect</h2>
+    <p>We collect information to provide a better experience and to communicate with you about recipes, updates, and buttery goodness.</p>
+    <ul>
+      <li><strong>Personal data:</strong> name, email address, and any details you provide via contact forms or newsletter sign-ups.</li>
+      <li><strong>Usage data:</strong> cookies and similar technologies to understand how you interact with our site (see our <a href="cookies.html">Cookie Policy</a>).</li>
+      <li><strong>Comments & feedback:</strong> if you leave a comment or send a message, we store that information to respond and improve.</li>
+    </ul>
+
+    <h2>How we use your data</h2>
+    <ul>
+      <li>To respond to inquiries, recipe requests, or collaboration proposals.</li>
+      <li>To send occasional newsletters (only if you opt in).</li>
+      <li>To analyze site traffic and improve content — all data is anonymized where possible.</li>
+    </ul>
+
+    <div class="highlight-box">
+      <strong>🧈 Our promise:</strong> We never sell, rent, or share your personal information with third parties for marketing purposes. Your data stays between us and the garlic.
+    </div>
+
+    <h2>Data security</h2>
+    <p>We implement industry-standard security measures to protect your data. However, no method of transmission over the internet is 100% secure. We strive to protect your information but cannot guarantee absolute security.</p>
+
+    <h2>Your rights</h2>
+    <p>You have the right to access, correct, or delete your personal data at any time. Simply <a href="contact.html">contact us</a> and we’ll handle your request within 30 days.</p>
+
+    <h2>Third-party links</h2>
+    <p>Our site may contain links to external sites (e.g., recipe videos, ingredient suppliers). We are not responsible for the privacy practices of those websites. We encourage you to review their policies.</p>
+
+    <h2>Children's privacy</h2>
+    <p>Garlic Butter Table does not knowingly collect information from children under 13. If you believe we have inadvertently collected such data, please contact us immediately.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with a revised date. We encourage you to review it periodically.</p>
+
+    <div class="note-meta" style="margin-top: 2rem;">
+      <strong>📅 Last updated:</strong> 1 April 2026 · <strong>📬 Questions?</strong> <a href="mailto:hello@garlicbuttertable.com">hello@garlicbuttertable.com</a>
+    </div>
+  </div>
+
+  <!-- quick links / additional context -->
+  <hr>
+  <div style="display: flex; flex-wrap: wrap; gap: 2rem 4rem; justify-content: space-between; background: #f8f3eb; border-radius: 28px; padding: 1.5rem 2.5rem; margin: 1.5rem 0 2rem;">
+    <div><strong>📌 Related policies:</strong></div>
+    <div><a href="cookies.html">Cookie Policy</a> · <a href="terms.html">Terms of Privacy</a> · <a href="contact.html">Contact us</a></div>
+    <div><span style="color: var(--text-soft);">🔐 GDPR compliant · CCPA respectful</span></div>
+  </div>
+
+  <!-- footer -->
+  <footer>
+    <div><strong>Garlic Butter Table</strong> · est. 2022</div>
+    <div>📬 hello@garlicbuttertable.com ·  <span style="margin-left: 0.8rem;">© 2026</span></div>
+    <div style="display: flex; gap: 1.8rem;">
+      <a href="about.html">about</a>
+      <a href="privacy.html">privacy</a>
+      <a href="contact.html">contact</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact · Garlic Butter Table</title>
+  <!-- Font & minimal icons (no external heavy libraries) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fbf8f2;
+      color: #1e1e1e;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      font-weight: 400;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+
+    :root {
+      --brand-dark: #2c3a2b;
+      --brand-warm: #d9b382;
+      --brand-light: #f3ede4;
+      --accent-ochre: #b68b5c;
+      --text-rich: #1f2a1e;
+      --text-soft: #3d4a3b;
+      --border-soft: #e2d9cc;
+    }
+
+    h1, h2, h3, h4, .hero-title, .card-title, .site-title {
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--brand-dark);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 2.5rem 0 1.2rem;
+      border-left: 6px solid var(--accent-ochre);
+      padding-left: 1.2rem;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin: 1.8rem 0 0.8rem;
+      color: var(--text-soft);
+    }
+
+    p {
+      margin-bottom: 1.3rem;
+      color: var(--text-rich);
+      font-size: 1.05rem;
+    }
+
+    a {
+      color: var(--brand-dark);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent-ochre);
+      transition: border 0.15s;
+    }
+
+    a:hover {
+      border-bottom: 2px solid var(--brand-warm);
+    }
+
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0 1.2rem;
+      border-bottom: 2px solid var(--border-soft);
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .site-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--brand-dark);
+      border: none;
+    }
+    .site-title span {
+      color: var(--accent-ochre);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      list-style: none;
+    }
+    .nav-links a {
+      border-bottom: none;
+      color: var(--text-soft);
+    }
+    .nav-links a:hover {
+      color: var(--brand-dark);
+      border-bottom: 2px solid var(--brand-warm);
+    }
+
+    /* contact hero */
+    .contact-hero {
+      background: linear-gradient(145deg, #f3ede4 0%, #e8dfd2 100%);
+      padding: 3rem 3rem 2.5rem;
+      border-radius: 28px;
+      margin-bottom: 3.5rem;
+      border: 1px solid #dccfc0;
+    }
+    .contact-hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .contact-hero p {
+      font-size: 1.2rem;
+      max-width: 680px;
+      color: #2f3b2d;
+    }
+
+    /* two column contact layout */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem 2.5rem;
+      margin: 2.5rem 0 3rem;
+    }
+
+    @media (max-width: 780px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .contact-info h3 {
+      margin-top: 0;
+      font-size: 1.6rem;
+    }
+    .contact-info .detail {
+      margin: 1.8rem 0 2.2rem;
+    }
+    .contact-info .detail p {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.6rem;
+      font-size: 1rem;
+    }
+    .contact-info .detail i {
+      display: inline-block;
+      min-width: 1.8rem;
+      font-style: normal;
+      font-weight: 500;
+      color: var(--accent-ochre);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.2rem;
+    }
+    .social-links a {
+      background: white;
+      padding: 0.3rem 1.8rem;
+      border-radius: 60px;
+      border: 1px solid #d4c8b8;
+      font-weight: 500;
+      border-bottom: none;
+      color: var(--text-soft);
+    }
+    .social-links a:hover {
+      background: var(--brand-warm);
+      color: #1f2a1e;
+      border-color: var(--brand-warm);
+    }
+
+    /* form */
+    .contact-form {
+      background: white;
+      padding: 2.2rem 2.5rem 2.8rem;
+      border-radius: 28px;
+      border: 1px solid #e2d9cc;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.02);
+    }
+    .contact-form h3 {
+      margin-top: 0;
+      font-size: 1.6rem;
+    }
+    .contact-form label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-soft);
+      display: block;
+      margin-top: 1.4rem;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.8rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid #d6cbbc;
+      background: #fcfaf7;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      margin-top: 0.3rem;
+      transition: 0.1s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: 2px solid var(--accent-ochre);
+      border-color: transparent;
+      background: white;
+    }
+    .contact-form textarea {
+      border-radius: 24px;
+      min-height: 140px;
+      resize: vertical;
+    }
+    .contact-form button {
+      background: var(--brand-dark);
+      border: none;
+      padding: 0.9rem 2.8rem;
+      border-radius: 60px;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-top: 1.8rem;
+      cursor: pointer;
+      transition: 0.1s;
+      width: 100%;
+    }
+    .contact-form button:hover {
+      background: #4d604a;
+    }
+
+    .note-meta {
+      background: #f6f1ea;
+      border-radius: 24px;
+      padding: 1.2rem 2rem;
+      margin: 2rem 0 0;
+      border: 1px solid #ddd0be;
+      font-size: 0.95rem;
+    }
+    .note-meta strong {
+      color: var(--brand-dark);
+    }
+
+    hr {
+      border: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #d9cbbc, #ece1d4, #d9cbbc);
+      margin: 2.2rem 0;
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding: 2.5rem 0 1rem;
+      border-top: 2px solid #ddd2c2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      font-size: 0.95rem;
+      color: #505a4b;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 0 0.8rem; }
+      .contact-hero { padding: 2rem 1.5rem; }
+      .site-header { flex-direction: column; align-items: start; gap: 1rem; }
+      .nav-links { flex-wrap: wrap; gap: 1.2rem; }
+      .contact-form { padding: 1.8rem 1.5rem; }
+      .contact-hero h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header (identical to main site) -->
+  <header class="site-header">
+    <div class="site-title">Garlic Butter <span>Table</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" style="border-bottom: 2px solid var(--brand-warm);">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+    </ul>
+  </header>
+
+  <!-- contact hero -->
+  <section class="contact-hero">
+    <h1>📬 Let’s talk garlic & butter</h1>
+    <p>We love hearing from readers, cooks, and garlic enthusiasts. Whether it’s a recipe suggestion, a question about emulsion, or just a buttery story — drop us a line.</p>
+  </section>
+
+  <!-- contact grid: info + form -->
+  <div class="contact-grid">
+    <!-- left: contact details -->
+    <div class="contact-info">
+      <h3>Reach out</h3>
+      <div class="detail">
+        <p><i>📧</i> <a href="mailto:hello@garlicbuttertable.com">hello@garlicbuttertable.com</a></p>
+        <p><i>📞</i> +1 (555) 242-7689</p>
+        <p><i>📍</i> 42 Butter Lane, Kitchen District, NY</p>
+      </div>
+      <div>
+        <p style="font-weight: 500; color: var(--brand-dark);">Social & community</p>
+        <div class="social-links">
+          <a href="#">Instagram</a>
+          <a href="#">YouTube</a>
+          <a href="#">Pinterest</a>
+        </div>
+      </div>
+      <div class="note-meta" style="margin-top: 2.2rem;">
+        <strong>🧈 Office hours:</strong> Mon–Fri, 9am–6pm EST. <br>
+        We reply within 24 hours (often faster if it’s about garlic).
+      </div>
+    </div>
+
+    <!-- right: contact form -->
+    <div class="contact-form">
+      <h3>Send a message</h3>
+      <form id="contactForm">
+        <label for="name">Your name</label>
+        <input type="text" id="name" placeholder="e.g. Alex Rivera" required>
+
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@example.com" required>
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" placeholder="Recipe, collaboration, question…">
+
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell us about your garlic butter journey…" required></textarea>
+
+        <button type="submit">✉️ Send message</button>
+      </form>
+      <p style="font-size: 0.85rem; color: #686f62; margin-top: 0.8rem; text-align: center;">We never share your data. No spam, only butter.</p>
+    </div>
+  </div>
+
+  <!-- additional FAQ / quick links (optional, but matches authority style) -->
+  <hr>
+  <div style="display: flex; flex-wrap: wrap; gap: 2rem 4rem; justify-content: space-between; background: #f8f3eb; border-radius: 28px; padding: 1.5rem 2.5rem; margin: 1.5rem 0 2rem;">
+    <div><strong>📌 Before contacting, check:</strong></div>
+    <div><a href="#">FAQ</a> · <a href="#">Recipe index</a> · <a href="#">Ingredient guide</a></div>
+    <div><span style="color: var(--text-soft);">📬 press & partnerships:</span> <a href="mailto:press@garlicbuttertable.com">press@garlicbuttertable.com</a></div>
+  </div>
+
+  <!-- footer -->
+  <footer>
+    <div><strong>Garlic Butter Table</strong> · est. 2022</div>
+    <div>📬 hello@garlicbuttertable.com ·  <span style="margin-left: 0.8rem;">© 2026</span></div>
+    <div style="display: flex; gap: 1.8rem;">
+      <a href="about.html">about</a>
+      <a href="privacy.html">privacy</a>
+      <a href="contact.html">contact</a>
+    </div>
+  </footer>
+
+  <!-- small decorative script: form demo (just prevent page reload) -->
+  <script>
+    (function() {
+      const form = document.getElementById('contactForm');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          alert('📬 Thank you! Your message has been sent (demo). We’ll get back to you with garlic wisdom.');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+
+</div>
+</body>
+</html>

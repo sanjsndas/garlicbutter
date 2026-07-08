@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service · Garlic Butter Table</title>
+  <!-- Fonts: Inter + Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (mirroring main site) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fbf8f2;
+      color: #1e1e1e;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      font-weight: 400;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+
+    :root {
+      --brand-dark: #2c3a2b;
+      --brand-warm: #d9b382;
+      --brand-light: #f3ede4;
+      --accent-ochre: #b68b5c;
+      --text-rich: #1f2a1e;
+      --text-soft: #3d4a3b;
+      --border-soft: #e2d9cc;
+    }
+
+    h1, h2, h3, h4, .hero-title, .card-title, .site-title {
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--brand-dark);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 2.5rem 0 1.2rem;
+      border-left: 6px solid var(--accent-ochre);
+      padding-left: 1.2rem;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin: 1.8rem 0 0.8rem;
+      color: var(--text-soft);
+    }
+
+    p {
+      margin-bottom: 1.3rem;
+      color: var(--text-rich);
+      font-size: 1.05rem;
+    }
+
+    a {
+      color: var(--brand-dark);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent-ochre);
+      transition: border 0.15s;
+    }
+
+    a:hover {
+      border-bottom: 2px solid var(--brand-warm);
+    }
+
+    /* ----- header (same as main) ----- */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0 1.2rem;
+      border-bottom: 2px solid var(--border-soft);
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .site-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--brand-dark);
+      border: none;
+    }
+    .site-title span {
+      color: var(--accent-ochre);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      list-style: none;
+    }
+    .nav-links a {
+      border-bottom: none;
+      color: var(--text-soft);
+    }
+    .nav-links a:hover {
+      color: var(--brand-dark);
+      border-bottom: 2px solid var(--brand-warm);
+    }
+
+    /* ----- terms hero (unique) ----- */
+    .terms-hero {
+      background: linear-gradient(145deg, #f3ede4 0%, #e8dfd2 100%);
+      padding: 2.8rem 3rem 2.5rem;
+      border-radius: 28px;
+      margin-bottom: 3rem;
+      border: 1px solid #dccfc0;
+    }
+
+    .terms-hero .hero-title {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .terms-hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      color: #2f3b2d;
+    }
+
+    /* ----- terms content cards ----- */
+    .terms-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2rem;
+      border: 1px solid #ece4d9;
+      transition: border 0.15s;
+    }
+    .terms-card:hover {
+      border-color: #cbb9a4;
+    }
+
+    .terms-card h3 {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.5rem;
+    }
+
+    .terms-card ul, .terms-card ol {
+      padding-left: 1.6rem;
+      margin: 0.8rem 0 0.5rem;
+    }
+    .terms-card li {
+      margin-bottom: 0.6rem;
+      color: var(--text-rich);
+    }
+
+    .badge-legal {
+      background: #ede6dc;
+      padding: 0.15rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #3f4a38;
+      border: 1px solid #dacfc0;
+      display: inline-block;
+    }
+
+    /* ----- footer (same) ----- */
+    footer {
+      margin-top: 4rem;
+      padding: 2.5rem 0 1rem;
+      border-top: 2px solid #ddd2c2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      font-size: 0.95rem;
+      color: #505a4b;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 0 0.8rem; }
+      .terms-hero { padding: 2rem 1.5rem; }
+      .site-header { flex-direction: column; align-items: start; gap: 1rem; }
+      .nav-links { flex-wrap: wrap; gap: 1.2rem; }
+      h1 { font-size: 2.2rem; }
+      .terms-hero .hero-title { font-size: 2.2rem; }
+      .terms-card { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header (identical to main) -->
+  <header class="site-header">
+    <div class="site-title">Garlic Butter <span>Table</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html" style="border-bottom: 2px solid var(--brand-warm);">Terms Of Service</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+    </ul>
+  </header>
+
+  <!-- terms hero -->
+  <section class="terms-hero">
+    <div class="hero-title">📋 Terms of Service</div>
+    <p>Welcome to Garlic Butter Table. By using our website, you agree to the following terms and conditions. Please read them carefully — they outline your rights and responsibilities when accessing our recipes, content, and community.</p>
+    <div style="margin-top: 1.2rem;">
+      <span class="badge-legal">Last updated: July 2026</span>
+      <span class="badge-legal" style="margin-left: 0.8rem;">Version 2.3</span>
+    </div>
+  </section>
+
+  <!-- terms content -->
+  <div class="terms-card">
+    <h3>📌 1. Acceptance of terms</h3>
+    <p>By accessing or using the Garlic Butter Table website (the “Site”), you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any part of these terms, you must not use the Site.</p>
+    <p>We reserve the right to update or modify these terms at any time without prior notice. Your continued use of the Site after changes are posted constitutes your acceptance of the new terms.</p>
+  </div>
+
+  <div class="terms-card">
+    <h3>🧈 2. Use of content</h3>
+    <p>All recipes, articles, images, videos, and other materials on Garlic Butter Table (the “Content”) are protected by copyright and intellectual property laws. You may:</p>
+    <ul>
+      <li><strong>View and share</strong> Content for personal, non‑commercial use.</li>
+      <li><strong>Print or save</strong> recipes for your own kitchen.</li>
+      <li><strong>Link</strong> to our Content, provided you give proper credit and do not imply endorsement.</li>
+    </ul>
+    <p>You may <strong>not</strong> republish, sell, or distribute any Content without explicit written permission from Garlic Butter Table.</p>
+  </div>
+
+  <div class="terms-card">
+    <h3>👩‍🍳 3. User contributions &amp; comments</h3>
+    <p>We encourage you to share your experiences, tips, and questions in the comments section. By posting, you grant Garlic Butter Table a non‑exclusive, royalty‑free, perpetual license to use, modify, and display your contribution in connection with the Site.</p>
+    <ul>
+      <li>You are solely responsible for the content you post.</li>
+      <li>We reserve the right to remove any comment that is offensive, spammy, or violates these terms.</li>
+      <li>Do not post personal information that you do not wish to be public.</li>
+    </ul>
+  </div>
+
+  <div class="terms-card">
+    <h3>⚖️ 4. Disclaimer &amp; liability</h3>
+    <p>All recipes and information on Garlic Butter Table are provided “as is” and for educational and entertainment purposes only. While we strive for accuracy, we do not guarantee that every recipe will yield perfect results, as individual ingredients, equipment, and techniques may vary.</p>
+    <ul>
+      <li>We are not liable for any damages, losses, or injuries arising from the use of our recipes or Content.</li>
+      <li>Always exercise caution when handling hot ingredients, sharp tools, and allergens.</li>
+      <li>Nutritional information is approximate and should not replace professional dietary advice.</li>
+    </ul>
+  </div>
+
+  <div class="terms-card">
+    <h3>🔗 5. External links</h3>
+    <p>Our Site may contain links to third‑party websites. These links are provided for your convenience and do not imply endorsement. We have no control over the content or privacy practices of external sites and are not responsible for them.</p>
+  </div>
+
+  <div class="terms-card">
+    <h3>🧑‍🤝‍🧑 6. Community guidelines</h3>
+    <p>We are committed to fostering a positive, inclusive community. By using the Site, you agree to:</p>
+    <ul>
+      <li>Treat others with respect — no hate speech, harassment, or discrimination.</li>
+      <li>Stay on topic and contribute meaningfully to discussions.</li>
+      <li>Refrain from spamming or self‑promotion without prior approval.</li>
+    </ul>
+    <p>Violations may result in a temporary or permanent ban from commenting or accessing certain features.</p>
+  </div>
+
+  <div class="terms-card">
+    <h3>📧 7. Contact &amp; support</h3>
+    <p>If you have any questions about these Terms of Service, please reach out to us at <strong>hello@garlicbuttertable.com</strong>. We aim to respond within 48 hours.</p>
+  </div>
+
+  <!-- additional legal note -->
+  <div style="background: #f3ede4; border-radius: 32px; padding: 1.5rem 2rem; border: 1px solid #dccfc0; margin-top: 1.5rem;">
+    <p style="margin: 0; font-size: 0.95rem;"><strong>📢 Governing law:</strong> These terms shall be governed by and construed in accordance with the laws of the State of New York, without regard to its conflict of law provisions.</p>
+  </div>
+
+  <!-- footer (same as main) -->
+  <footer>
+    <div><strong>Garlic Butter Table</strong> · est. 2022</div>
+    <div>📬 hello@garlicbuttertable.com · <span style="margin-left: 0.8rem;">© 2026</span></div>
+    <div style="display: flex; gap: 1.8rem;">
+      <a href="about.html">about</a>
+      <a href="privacy.html">privacy</a>
+      <a href="contact.html">contact</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

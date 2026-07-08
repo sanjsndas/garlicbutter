@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie Policy · Garlic Butter Table</title>
+  <!-- Font & minimal icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fbf8f2;
+      color: #1e1e1e;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      font-weight: 400;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+
+    :root {
+      --brand-dark: #2c3a2b;
+      --brand-warm: #d9b382;
+      --brand-light: #f3ede4;
+      --accent-ochre: #b68b5c;
+      --text-rich: #1f2a1e;
+      --text-soft: #3d4a3b;
+      --border-soft: #e2d9cc;
+    }
+
+    h1, h2, h3, h4, .hero-title, .card-title, .site-title {
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--brand-dark);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 2.5rem 0 1.2rem;
+      border-left: 6px solid var(--accent-ochre);
+      padding-left: 1.2rem;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin: 1.8rem 0 0.8rem;
+      color: var(--text-soft);
+    }
+
+    p {
+      margin-bottom: 1.3rem;
+      color: var(--text-rich);
+      font-size: 1.05rem;
+    }
+
+    a {
+      color: var(--brand-dark);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent-ochre);
+      transition: border 0.15s;
+    }
+
+    a:hover {
+      border-bottom: 2px solid var(--brand-warm);
+    }
+
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0 1.2rem;
+      border-bottom: 2px solid var(--border-soft);
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .site-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--brand-dark);
+      border: none;
+    }
+    .site-title span {
+      color: var(--accent-ochre);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      list-style: none;
+    }
+    .nav-links a {
+      border-bottom: none;
+      color: var(--text-soft);
+    }
+    .nav-links a:hover {
+      color: var(--brand-dark);
+      border-bottom: 2px solid var(--brand-warm);
+    }
+    .nav-links a.active-link {
+      border-bottom: 2px solid var(--brand-warm);
+    }
+
+    /* cookies hero */
+    .cookies-hero {
+      background: linear-gradient(145deg, #f3ede4 0%, #e8dfd2 100%);
+      padding: 3rem 3rem 2.5rem;
+      border-radius: 28px;
+      margin-bottom: 3rem;
+      border: 1px solid #dccfc0;
+    }
+    .cookies-hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .cookies-hero p {
+      font-size: 1.2rem;
+      max-width: 720px;
+      color: #2f3b2d;
+    }
+
+    .policy-card {
+      background: white;
+      padding: 2.5rem 2.8rem;
+      border-radius: 28px;
+      border: 1px solid #e2d9cc;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.02);
+      margin: 2rem 0 3rem;
+    }
+
+    .policy-card ul, .policy-card ol {
+      margin: 0.8rem 0 1.8rem 1.8rem;
+      color: var(--text-rich);
+    }
+    .policy-card li {
+      margin-bottom: 0.6rem;
+    }
+    .policy-card strong {
+      color: var(--brand-dark);
+    }
+
+    .highlight-box {
+      background: #f6f1ea;
+      border-left: 6px solid var(--accent-ochre);
+      padding: 1.5rem 2rem;
+      border-radius: 20px;
+      margin: 1.8rem 0;
+    }
+
+    .cookie-table-wrap {
+      overflow-x: auto;
+      margin: 1.8rem 0 2rem;
+      border-radius: 20px;
+      border: 1px solid #e2d9cc;
+    }
+    .cookie-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.98rem;
+      background: white;
+    }
+    .cookie-table th {
+      background: #ede7dd;
+      color: var(--brand-dark);
+      font-weight: 600;
+      padding: 0.9rem 1rem;
+      text-align: left;
+    }
+    .cookie-table td {
+      padding: 0.9rem 1rem;
+      border-top: 1px solid #ece1d4;
+    }
+    .cookie-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .note-meta {
+      background: #f6f1ea;
+      border-radius: 24px;
+      padding: 1.2rem 2rem;
+      margin: 2rem 0 0;
+      border: 1px solid #ddd0be;
+      font-size: 0.95rem;
+    }
+
+    hr {
+      border: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #d9cbbc, #ece1d4, #d9cbbc);
+      margin: 2.2rem 0;
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding: 2.5rem 0 1rem;
+      border-top: 2px solid #ddd2c2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      font-size: 0.95rem;
+      color: #505a4b;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 0 0.8rem; }
+      .cookies-hero { padding: 2rem 1.5rem; }
+      .policy-card { padding: 1.8rem 1.5rem; }
+      .site-header { flex-direction: column; align-items: start; gap: 1rem; }
+      .nav-links { flex-wrap: wrap; gap: 1.2rem; }
+      .cookies-hero h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header (consistent with main site) -->
+  <header class="site-header">
+    <div class="site-title">Garlic Butter <span>Table</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html" class="active-link">Cookies Policy</a></li>
+    </ul>
+  </header>
+
+  <!-- cookies hero -->
+  <section class="cookies-hero">
+    <h1>🍪 Cookie Policy</h1>
+    <p>Just like butter makes everything better, cookies help us improve your experience. Here’s everything you need to know about how we use them.</p>
+  </section>
+
+  <!-- main cookies content -->
+  <div class="policy-card">
+    <h2>What are cookies?</h2>
+    <p>Cookies are small text files stored on your device when you visit a website. They help us remember your preferences, analyze site usage, and make our content more relevant to you. Think of them as the garlic in our digital kitchen — essential and flavorful.</p>
+
+    <h2>How we use cookies</h2>
+    <p>We use cookies for the following purposes:</p>
+    <ul>
+      <li><strong>Essential cookies:</strong> Necessary for the website to function properly (e.g., navigation, login).</li>
+      <li><strong>Analytics cookies:</strong> Help us understand how visitors interact with our site (anonymized data).</li>
+      <li><strong>Preference cookies:</strong> Remember your settings, like language or region.</li>
+      <li><strong>Marketing cookies:</strong> Limited to tracking recipe shares and referrals — we never sell your data.</li>
+    </ul>
+
+    <div class="highlight-box">
+      <strong>🧈 Our promise:</strong> We only use cookies to enhance your experience. We do not share your data with third-party advertisers. Your privacy is as important as the perfect sear on a scallop.
+    </div>
+
+    <h2>Cookies we use</h2>
+    <div class="cookie-table-wrap">
+      <table class="cookie-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Purpose</th>
+            <th>Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>session_id</code></td>
+            <td>Essential</td>
+            <td>Maintains your session while browsing</td>
+            <td>Session</td>
+          </tr>
+          <tr>
+            <td><code>pref_theme</code></td>
+            <td>Preference</td>
+            <td>Remembers your preferred display settings</td>
+            <td>1 year</td>
+          </tr>
+          <tr>
+            <td><code>_ga</code> (Google Analytics)</td>
+            <td>Analytics</td>
+            <td>Distinguishes unique users (anonymized)</td>
+            <td>2 years</td>
+          </tr>
+          <tr>
+            <td><code>recipe_view</code></td>
+            <td>Performance</td>
+            <td>Counts page views for popular recipes</td>
+            <td>1 month</td>
+          </tr>
+          <tr>
+            <td><code>butter_consent</code></td>
+            <td>Essential</td>
+            <td>Stores your cookie consent preference</td>
+            <td>1 year</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Your choices</h2>
+    <p>You can manage or delete cookies at any time through your browser settings. Most browsers allow you to block or remove cookies, though this may affect certain functionalities of our site. To learn more, visit your browser's help center.</p>
+
+    <p>We also provide a simple cookie consent banner on your first visit, so you can choose which categories of cookies you accept.</p>
+
+    <h2>Third-party cookies</h2>
+    <p>We occasionally embed content from platforms like YouTube (recipe videos) or Instagram. These services may place their own cookies. We do not control those cookies and recommend reviewing their privacy policies.</p>
+
+    <h2>Updates to this policy</h2>
+    <p>We may revise this Cookie Policy to reflect changes in technology or regulations. Any updates will be posted here with a new “last updated” date.</p>
+
+    <div class="note-meta" style="margin-top: 2rem;">
+      <strong>📅 Last updated:</strong> 1 April 2026 · <strong>📬 Questions?</strong> <a href="mailto:hello@garlicbuttertable.com">hello@garlicbuttertable.com</a>
+    </div>
+  </div>
+
+  <!-- quick links / additional context -->
+  <hr>
+  <div style="display: flex; flex-wrap: wrap; gap: 2rem 4rem; justify-content: space-between; background: #f8f3eb; border-radius: 28px; padding: 1.5rem 2.5rem; margin: 1.5rem 0 2rem;">
+    <div><strong>📌 Related policies:</strong></div>
+    <div><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Privacy</a> · <a href="contact.html">Contact us</a></div>
+    <div><span style="color: var(--text-soft);">🔐 GDPR compliant · CCPA respectful</span></div>
+  </div>
+
+  <!-- footer -->
+  <footer>
+    <div><strong>Garlic Butter Table</strong> · est. 2022</div>
+    <div>📬 hello@garlicbuttertable.com ·  <span style="margin-left: 0.8rem;">© 2026</span></div>
+    <div style="display: flex; gap: 1.8rem;">
+      <a href="about.html">about</a>
+      <a href="privacy.html">privacy</a>
+      <a href="contact.html">contact</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
